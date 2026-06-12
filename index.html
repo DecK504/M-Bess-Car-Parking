@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>M-BESS PARKING | Tienda Gaming</title>
+    <link rel="stylesheet" href="style.css">
+    <!-- Iconos de FontAwesome para el diseño gaming y redes -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Encabezado / Navbar -->
+    <header>
+        <div class="header-container">
+            <img src="images/logo.png" alt="M-BESS PARKING Logo" class="logo">
+            <h1>M-BESS PARKING</h1>
+        </div>
+    </header>
+
+    <main class="container">
+        
+        <!-- SECCIÓN 1: PÁGINA PRINCIPAL (CATEGORÍAS) -->
+        <section id="main-page" class="view-section active">
+            <h2 class="section-title">SELECCIONA UNA CATEGORÍA</h2>
+            <div class="categories-grid">
+                <div class="category-card" onclick="openGate('monedas')">
+                    <img src="images/moneda.png" alt="Monedas">
+                    <div class="category-overlay"><h3>MONEDAS</h3></div>
+                </div>
+                <div class="category-card" onclick="openGate('dinero')">
+                    <img src="images/dinero.png" alt="Dinero">
+                    <div class="category-overlay"><h3>DINERO</h3></div>
+                </div>
+                <div class="category-card" onclick="openGate('carros')">
+                    <img src="images/carros.png" alt="Carros">
+                    <div class="category-overlay"><h3>CARROS</h3></div>
+                </div>
+                <div class="category-card" onclick="openGate('cuentas')">
+                    <img src="images/cuentas.png" alt="Cuentas">
+                    <div class="category-overlay"><h3>CUENTAS</h3></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 2: PANTALLA PREVIA (CONTADOR Y VIDEO) -->
+        <section id="gate-page" class="view-section">
+            <button class="back-btn" onclick="showView('main-page')"><i class="fas fa-arrow-left"></i> Volver</button>
+            <div class="gate-card">
+                <h2 class="gate-title">DESBLOQUEANDO-Sigue en Tik Tok </h2>
+                <div class="video-container">
+                    <video id="gate-video" src="video/video.mp4" controls autoplay muted loop></video>
+                </div>
+                <div class="timer-box" id="timer-box">
+                    <p id="timer-text">Espera <span id="countdown">80</span> segundos para acceder</p>
+                </div>
+                <div class="gate-actions">
+                    <!-- Al dar clic aquí se ejecuta el truco de desbloqueo rápido -->
+                    <a href="https://www.tiktok.com/@m_bess_parking" target="_blank" class="btn btn-tiktok" onclick="triggerFastPass()">
+                        <i class="fab fa-tiktok"></i> VISITAR TIKTOK
+                    </a>
+                    <button id="continue-btn" class="btn btn-continue" disabled onclick="loadCategoryProducts()">
+                        CONTINUAR <i class="fas fa-lock" id="lock-icon"></i>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECCIÓN 3: ESCAPARATE DE PRODUCTOS -->
+        <section id="products-page" class="view-section">
+            <button class="back-btn" onclick="showView('main-page')"><i class="fas fa-arrow-left"></i> Volver al Inicio</button>
+            <h2 id="products-title" class="section-title">PRODUCTOS</h2>
+            <div id="products-grid" class="products-grid">
+                <!-- Se rellena dinámicamente desde JavaScript -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- BOTÓN FLOTANTE DE WHATSAPP -->
+    <a href="https://wa.me/50431459422" class="whatsapp-float" target="_blank" aria-label="Contacto por WhatsApp">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <script src="script.js"></script>
+</body>
+</html>

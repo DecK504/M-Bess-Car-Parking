@@ -1,0 +1,381 @@
+/* --- CONFIGURACIÓN GENERAL --- */
+:root {
+    --bg-dark: #060b13;
+    --bg-card: #0d1726;
+    --blue-neon: #00d2ff;
+    --blue-dark: #0066ff;
+    --text-white: #ffffff;
+    --text-gray: #a3b8cc;
+    --tiktok-color: #ff0050;
+    --whatsapp-color: #25d366;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+}
+
+body {
+    background-color: var(--bg-dark);
+    background-image: linear-gradient(135deg, #060b13 0%, #0a111e 100%);
+    color: var(--text-white);
+    min-height: 100vh;
+    padding-bottom: 60px;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 20px;
+}
+
+/* --- ENCABEZADO --- */
+header {
+    background-color: rgba(13, 23, 38, 0.85);
+    border-bottom: 2px solid var(--blue-neon);
+    box-shadow: 0 0 15px rgba(0, 210, 255, 0.3);
+    backdrop-filter: blur(10px);
+    position: sticky;
+    top: 0;
+    z-index: 100;
+}
+
+.header-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 15px;
+    padding: 15px;
+}
+
+.logo {
+    width: 50px;
+    height: 50px;
+    object-fit: cover;
+    border-radius: 50%;
+    border: 2px solid var(--blue-neon);
+}
+
+header h1 {
+    font-size: 1.6rem;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    text-shadow: 0 0 10px var(--blue-neon);
+}
+
+/* --- VISTAS DINÁMICAS (TRANSICIONES) --- */
+.view-section {
+    display: none;
+    animation: fadeIn 0.4s ease-in-out forwards;
+}
+
+.view-section.active {
+    display: block;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.section-title {
+    text-align: center;
+    margin: 30px 0;
+    font-size: 1.8rem;
+    letter-spacing: 1px;
+    color: var(--blue-neon);
+    text-shadow: 0 0 5px rgba(0, 210, 255, 0.5);
+}
+
+.back-btn {
+    background: none;
+    border: 1px solid var(--blue-neon);
+    color: var(--blue-neon);
+    padding: 8px 16px;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.3s ease;
+    margin-top: 10px;
+}
+
+.back-btn:hover {
+    background-color: var(--blue-neon);
+    color: var(--bg-dark);
+    box-shadow: 0 0 10px var(--blue-neon);
+}
+
+/* --- REJILLA DE CATEGORÍAS --- */
+.categories-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.category-card {
+    position: relative;
+    height: 350px;
+    border-radius: 12px;
+    overflow: hidden;
+    cursor: pointer;
+    border: 2px solid #1a2f4c;
+    transition: all 0.3s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+.category-card img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.category-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: linear-gradient(transparent, rgba(6, 11, 19, 0.95));
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.category-overlay h3 {
+    font-size: 1.5rem;
+    letter-spacing: 2px;
+    text-shadow: 0 2px 4px rgba(0,0,0,0.8);
+}
+
+.category-card:hover {
+    border-color: var(--blue-neon);
+    box-shadow: 0 0 20px rgba(0, 210, 255, 0.4);
+    transform: translateY(-5px);
+}
+
+.category-card:hover img {
+    transform: scale(1.08);
+}
+
+/* --- PANTALLA PREVIA (GATE) --- */
+.gate-card {
+    background-color: var(--bg-card);
+    max-width: 650px;
+    margin: 40px auto;
+    border-radius: 16px;
+    padding: 25px;
+    border: 1px solid rgba(0, 210, 255, 0.2);
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    text-align: center;
+}
+
+.gate-title {
+    font-size: 1.4rem;
+    color: var(--blue-neon);
+    margin-bottom: 20px;
+}
+
+.video-container {
+    width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    border: 1px solid #1a2f4c;
+    background-color: #000;
+    aspect-ratio: 16/9;
+}
+
+.video-container video {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.timer-box {
+    margin: 20px 0;
+    font-size: 1.1rem;
+    background-color: rgba(6, 11, 19, 0.6);
+    padding: 12px;
+    border-radius: 8px;
+    border-left: 4px solid var(--blue-neon);
+}
+
+#countdown {
+    font-weight: bold;
+    color: var(--blue-neon);
+    font-size: 1.3rem;
+}
+
+.gate-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.btn {
+    padding: 14px 20px;
+    font-size: 1rem;
+    font-weight: bold;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.btn-tiktok {
+    background-color: var(--tiktok-color);
+    color: var(--text-white);
+}
+
+.btn-tiktok:hover {
+    box-shadow: 0 0 15px rgba(255, 0, 80, 0.6);
+    transform: scale(1.02);
+}
+
+.btn-continue {
+    background-color: #1a2f4c;
+    color: var(--text-gray);
+}
+
+.btn-continue:not([disabled]) {
+    background: linear-gradient(90deg, var(--blue-dark), var(--blue-neon));
+    color: var(--text-white);
+    box-shadow: 0 4px 15px rgba(0, 102, 255, 0.4);
+}
+
+.btn-continue:not([disabled]):hover {
+    box-shadow: 0 0 20px var(--blue-neon);
+    transform: scale(1.02);
+}
+
+/* --- REJILLA DE PRODUCTOS (NOMBRE ARRIBA) --- */
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 25px;
+    margin-top: 20px;
+}
+
+.product-card {
+    background-color: var(--bg-card);
+    border-radius: 12px;
+    overflow: hidden;
+    border: 1px solid rgba(255, 255, 255, 0.05);
+    display: flex;
+    flex-direction: column;
+    transition: all 0.3s ease;
+}
+
+.product-card:hover {
+    border-color: var(--blue-neon);
+    transform: translateY(-4px);
+    box-shadow: 0 5px 15px rgba(0, 210, 255, 0.15);
+}
+
+.product-header {
+    padding: 15px 10px 10px 10px;
+    background-color: rgba(6, 11, 19, 0.4);
+    border-bottom: 1px solid rgba(0, 210, 255, 0.1);
+}
+
+.product-name {
+    font-size: 1.15rem;
+    font-weight: bold;
+    text-align: center;
+    color: var(--text-white);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.product-img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+}
+
+.product-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+    justify-content: space-between;
+    gap: 12px;
+}
+
+.specs-list {
+    list-style: none;
+    font-size: 0.85rem;
+    color: var(--text-gray);
+}
+
+.specs-list li {
+    margin-bottom: 6px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.specs-list li::before {
+    content: "⚡";
+    font-size: 0.75rem;
+}
+
+.btn-order {
+    background-color: transparent;
+    border: 1px solid var(--blue-neon);
+    color: var(--blue-neon);
+    padding: 11px;
+    font-weight: bold;
+    border-radius: 6px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    text-align: center;
+    text-decoration: none;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    letter-spacing: 0.5px;
+}
+
+.product-card:hover .btn-order {
+    background-color: var(--blue-neon);
+    color: var(--bg-dark);
+    box-shadow: 0 0 10px var(--blue-neon);
+}
+
+/* --- WHATSAPP FLOTANTE --- */
+.whatsapp-float {
+    position: fixed;
+    width: 60px;
+    height: 60px;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--whatsapp-color);
+    color: white;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 30px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.3);
+    z-index: 1000;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1) rotate(10deg);
+    box-shadow: 0 0 15px var(--whatsapp-color);
+}
+
+/* --- ADAPTACIÓN MÓVIL --- */
+@media (max-width: 768px) {
+    header h1 { font-size: 1.3rem; }
+    .categories-grid { grid-template-columns: repeat(auto-fit, minmax(140px, 1fr)); gap: 15px; }
+    .category-card { height: 220px; }
+    .category-overlay h3 { font-size: 1.1rem; }
+    .gate-card { padding: 15px; margin: 15px auto; }
+}
